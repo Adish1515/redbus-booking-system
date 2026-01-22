@@ -7,7 +7,7 @@ RUN npm install
 
 COPY . .
 
-ENV REACT_APP_API_URL=http://backend:5000
+ENV HOST=0.0.0.0
 
 EXPOSE 3000
 

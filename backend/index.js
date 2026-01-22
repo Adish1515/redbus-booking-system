@@ -4,9 +4,6 @@ const mongoose = require("mongoose");
 const cors = require("cors");
 const { v4: uuidv4 } = require("uuid");
 const stripe = require("stripe")(process.env.STRIPE_SECRET_KEY);
-
-); // add a stripe key, (this test key will expire on 18th march 2021)
-
 mongoose.pluralize(null);
 app.use(express.json());
 app.use(cors());
