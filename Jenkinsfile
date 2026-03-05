@@ -1,17 +1,7 @@
 pipeline {
     agent any
 
-    tools {
-        nodejs "node"
-    }
-
     stages {
-
-        stage('Clone Repository') {
-            steps {
-                git 'https://github.com/Adish1515/redbus-booking-system.git'
-            }
-        }
 
         stage('Install Dependencies') {
             steps {
@@ -31,10 +21,5 @@ pipeline {
             }
         }
 
-        stage('Deploy') {
-            steps {
-                echo 'Deployment stage - configure later (Docker / AWS)'
-            }
-        }
     }
 }
