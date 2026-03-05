@@ -3,21 +3,27 @@ pipeline {
 
     stages {
 
-        stage('Install Dependencies') {
+        stage('Install Backend Dependencies') {
             steps {
-                sh 'npm install'
+                dir('server') {
+                    sh 'npm install'
+                }
             }
         }
 
-        stage('Build Application') {
+        stage('Install Frontend Dependencies') {
             steps {
-                sh 'npm run build || true'
+                dir('client') {
+                    sh 'npm install'
+                }
             }
         }
 
-        stage('Run Tests') {
+        stage('Build Frontend') {
             steps {
-                sh 'npm test || true'
+                dir('client') {
+                    sh 'npm run build'
+                }
             }
         }
 
